@@ -45,8 +45,10 @@ BASE_URL=https://staging.example.com npm test
 
 - **Read-only.** Nothing here submits a form or creates a record. The site is
   live and serves a real community, so the suite never writes to it.
-- **Two tests fail on purpose.** The `h1` and `alt` tests reproduce BUG-001 and
-  BUG-002. They stay red until the defects are fixed, which is the point.
+- **Bugs become regression tests.** The `h1` test reproduced BUG-001 and stayed
+  red until the defect was fixed (21 December 2026); it now guards against it
+  coming back. The `alt` test was first written too strictly (it treated
+  `alt=""` as missing) and was corrected when BUG-002 was closed as not a defect.
 - **Failures explain themselves.** Assertions carry messages naming the page and
   listing the offending elements, so a failure is actionable without re-running
   locally.
