@@ -13,6 +13,8 @@ integrity, external link reachability, duplicate URLs.
 repository, these findings came from a one-off exploratory pass. Regression
 coverage would need its own spec file — noted at the end.
 
+**Fix log, 21 December 2026.** BUG-101, BUG-102, BUG-103 and BUG-107 fixed; BUG-106 partly fixed; BUG-104 mitigated; BUG-105 deferred; OPEN-108 still unconfirmed. Also tidied: the PROGRAMS menu folder used the placeholder slug `/new-dropdown`; it is now `/programs`, with a 301 from the old URL.
+
 ---
 
 ## What passed
@@ -36,6 +38,7 @@ Worth recording, because a bug list without a pass list is not an audit.
 | **Priority** | High |
 | **Area** | SEO / accessibility (WCAG 2.1 A, 1.3.1 Info and Relationships) |
 | **Environment** | barevcentre.com, Chrome 161, desktop |
+| **Status** | Fixed on 21 December 2026 |
 
 **Affected pages**
 
@@ -62,6 +65,8 @@ Each of these pages has a visible banner title already. In Squarespace these are
 set as paragraph or heading-2 blocks; promote the existing title block on each
 page to Heading 1. No copy changes needed.
 
+**Resolution (21 December 2026).** The existing title block on each of the 13 pages was set to Heading 1; no copy changed. Verified live: each page now has exactly one `<h1>`, matching its visible title.
+
 ---
 
 ## BUG-102 — Homepage headings are duplicated and out of order
@@ -72,6 +77,7 @@ page to Heading 1. No copy changes needed.
 | **Priority** | Medium |
 | **Area** | SEO / accessibility |
 | **Environment** | barevcentre.com/, Chrome 161, desktop |
+| **Status** | Fixed on 21 December 2026 |
 
 **Expected:** one `<h1>`
 **Actual:** three — "Barev Centre", "Barev Centre", "Who We Are"
@@ -86,6 +92,8 @@ Keep one "Barev Centre" as `<h1>`; demote the duplicate and "Who We Are" to
 Related: `/news` renders **14** `<h1>` elements, one per article block. Article
 titles in a listing should be `<h2>` or `<h3>`.
 
+**Resolution (21 December 2026).** Homepage: the duplicate "Barev Centre" and "Who We Are" were demoted to `<h2>`; verified one `<h1>`. `/news`: the blog-list template hard-codes `<h1>` for titles, so a page-header script converts them to `<h2>`; verified live with 0 `<h1>` and 14 `<h2>`. Follow-up: the seasonal homepage hero currently carries the `<h1>`; when it is removed after 8 January 2027, the regular hero title must go back to `<h1>`.
+
 ---
 
 ## BUG-103 — Sponsor logos carry no `alt` text
@@ -96,6 +104,7 @@ titles in a listing should be `<h2>` or `<h3>`.
 | **Priority** | High |
 | **Area** | Accessibility (WCAG 2.1 A, 1.1.1) + sponsor value |
 | **Environment** | barevcentre.com/sponsors, Chrome 161, desktop |
+| **Status** | Fixed on 21 December 2026 (one platform exception) |
 
 **Steps to reproduce**
 1. Open https://www.barevcentre.com/sponsors
@@ -122,6 +131,8 @@ per image in the image block settings.
 **Same defect elsewhere:** `/barev-golf` 21 of 45 images, `/news` 17 of 19, and
 3 header/footer images on every page.
 
+**Resolution (21 December 2026).** `/sponsors`: 45 of 45 images now have `alt` text (sponsor business names). Header and footer images fixed site-wide. `/barev-golf`: 44 of 45; the remaining image is a section background, which has no alt field in Squarespace. `/news`: 19 of 19; blog-list thumbnails have no alt field in Squarespace 7.1, so short descriptions are set by a page-header script (relies on search engines rendering JavaScript).
+
 ---
 
 ## BUG-104 — Homepage is served at two URLs
@@ -131,6 +142,7 @@ per image in the image block settings.
 | **Severity** | Medium |
 | **Priority** | Medium |
 | **Area** | SEO (duplicate content) |
+| **Status** | Mitigated, not fixed (21 December 2026) |
 
 `/` and `/home` return byte-identical pages. Both respond `200`; neither
 redirects to the other, and no canonical tag distinguishes them.
@@ -143,6 +155,8 @@ wrong URL.
 **Suggested fix**
 301-redirect `/home` to `/`, or set a canonical tag on `/home` pointing at `/`.
 
+**Update (21 December 2026).** A `/home -> / 301` URL mapping was added but has no effect: Squarespace applies mappings only when no real page exists, and `home` is the homepage's own slug. A re-check found that `/home` declares `<link rel="canonical" href="https://www.barevcentre.com/">`, so search engines should consolidate the two URLs. A true redirect would mean changing the homepage slug, which is not recommended on the live site.
+
 ---
 
 ## BUG-105 — Twenty-two event URLs carry duplication suffixes
@@ -152,6 +166,7 @@ wrong URL.
 | **Severity** | Low |
 | **Priority** | Low |
 | **Area** | URL hygiene / housekeeping |
+| **Status** | Open, deferred (low priority; needs redirects) |
 
 Of 36 event URLs in the sitemap, 22 carry the random suffixes Squarespace appends
 when a page is duplicated:
@@ -184,6 +199,7 @@ redirects, so it is only worth doing for events still being linked to.
 | **Severity** | Low |
 | **Priority** | Low |
 | **Area** | SEO |
+| **Status** | Partly fixed on 21 December 2026 |
 
 Search engines display roughly 60 characters. Over that, the end is cut.
 
@@ -195,6 +211,8 @@ Search engines display roughly 60 characters. Over that, the end is cut.
 | `/news` | 69 |
 | `/barev-band` | 66 |
 
+**Resolution (21 December 2026).** SEO titles shortened on four pages (lengths include the " — BAREV CENTRE" suffix): `/armenian-saturday-school` 96 → 50, `/sassoun-dance-ensemble` 81 → 54, `/news` 69 → 46, `/barev-band` 66 → 55. The `/news/...saturday-school-registration` post (85) was out of scope and stays open.
+
 ---
 
 ## BUG-107 — Seven pages have no meta description
@@ -204,12 +222,15 @@ Search engines display roughly 60 characters. Over that, the end is cut.
 | **Severity** | Low |
 | **Priority** | Medium |
 | **Area** | SEO |
+| **Status** | Fixed on 21 December 2026 |
 
 `/sassoun-junior-dance-ensemble`, `/barev-ladies-dance`, `/barev-singers`,
 `/photo-archive`, and all three `/event/` pages.
 
 Without one, search engines invent a snippet from whatever text they find
 first, which for an event page is often a date fragment.
+
+**Resolution (21 December 2026).** Meta descriptions of 146–157 characters added to all seven pages; verified live.
 
 ---
 
@@ -220,6 +241,7 @@ first, which for an event page is often a date fragment.
 | **Severity** | Medium if confirmed |
 | **Priority** | High if confirmed |
 | **Area** | Broken outbound link / sponsor relations |
+| **Status** | Still open (re-checked 21 December 2026) |
 
 The sponsor link `http://www.ogpl.ca/` failed to resolve from two independent
 checks: a browser navigation and a server-side fetch.
@@ -237,6 +259,8 @@ in the meantime.
 
 The other 40 external links on the homepage, sponsors, contact, donate, about
 and contribution pages were reachable.
+
+**Update (21 December 2026).** DNS for `ogpl.ca` and `www.ogpl.ca` still resolves (216.251.43.12), but the page could not be loaded from the browser or a server-side fetch. Awaiting a manual check from a clean browser; the link stays in place until then.
 
 ---
 
