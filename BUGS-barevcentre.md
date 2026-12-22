@@ -13,7 +13,7 @@ integrity, external link reachability, duplicate URLs.
 repository, these findings came from a one-off exploratory pass. Regression
 coverage would need its own spec file — noted at the end.
 
-**Fix log, 21 December 2026.** BUG-101, BUG-102, BUG-103 and BUG-107 fixed; BUG-106 partly fixed; BUG-104 mitigated; BUG-105 deferred; OPEN-108 still unconfirmed. Also tidied: the PROGRAMS menu folder used the placeholder slug `/new-dropdown`; it is now `/programs`, with a 301 from the old URL.
+**Fix log, 21 December 2026.** BUG-101, BUG-102, BUG-103 and BUG-107 fixed; BUG-106 partly fixed; BUG-104 mitigated; BUG-105 deferred; OPEN-108 closed (link valid). Also tidied: the PROGRAMS menu folder used the placeholder slug `/new-dropdown`; it is now `/programs`, with a 301 from the old URL.
 
 ---
 
@@ -234,14 +234,14 @@ first, which for an event page is often a date fragment.
 
 ---
 
-## OPEN-108 — Sponsor link appears to be a dead domain *(unconfirmed)*
+## OPEN-108 — Sponsor link appears to be a dead domain *(closed: not a defect)*
 
 | | |
 |---|---|
 | **Severity** | Medium if confirmed |
 | **Priority** | High if confirmed |
 | **Area** | Broken outbound link / sponsor relations |
-| **Status** | Still open (re-checked 21 December 2026) |
+| **Status** | Closed, not a defect (21 December 2026) |
 
 The sponsor link `http://www.ogpl.ca/` failed to resolve from two independent
 checks: a browser navigation and a server-side fetch.
@@ -260,7 +260,7 @@ in the meantime.
 The other 40 external links on the homepage, sponsors, contact, donate, about
 and contribution pages were reachable.
 
-**Update (21 December 2026).** DNS for `ogpl.ca` and `www.ogpl.ca` still resolves (216.251.43.12), but the page could not be loaded from the browser or a server-side fetch. Awaiting a manual check from a clean browser; the link stays in place until then.
+**Update (21 December 2026).** DNS for `ogpl.ca` and `www.ogpl.ca` still resolves (216.251.43.12), but the page could not be loaded from the browser or a server-side fetch. A manual check in a normal browser on 21 December 2026 loaded the live site of Orion Group Properties Ltd., the sponsor this logo belongs to. The earlier failures came from the checking tools being blocked, not from the domain. Link is valid; no change made.
 
 ---
 
